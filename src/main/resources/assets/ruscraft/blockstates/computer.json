@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "ruscraft:block/computer"
+    }
+  }
+}

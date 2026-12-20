@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "ruscraft",
+  "version": "${version}",
+  "name": "РусКрафт: Эпоха Ипотеки",
+  "description": "Выживание по-русски: ипотека, банк, работы, NPC, мебель, розыск, полиция, тюрьма, квесты и мемы.",
+  "authors": ["ты"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["ru.ruscraft.RusCraft"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
