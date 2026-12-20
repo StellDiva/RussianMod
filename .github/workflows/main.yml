@@ -1,0 +1,38 @@
+name: Build RussianMod
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download source
+        uses: actions/checkout@v4
+
+      - name: Install Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Install Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.6.0'
+
+      - name: Build mod
+        run: gradle build --no-daemon
+
+      - name: Save mod
+        uses: actions/upload-artifact@v4
+        with:
+          name: RussianMod-JAR
+          path: build/libs/*.jar
+          if-no-files-found: error
